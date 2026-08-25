@@ -92,12 +92,23 @@ Grenzüberschreitende Kollaborationen sind bis Projektstart etablierbar (Anbindu
 
 |Christmann & Heise (KMU, Darmstadt)
 |Domäne Recht/Notariat; Use Cases; anonymisierte Trainingsdaten; Governance/Compliance
-|Rechtsanwaltskanzlei mit Partnerin Hannah-Silvia Heise; Expertise in Rechtsberatung, Notariat, IT-Recht, Datenschutz, AI-Act-Konformität.
+|Rechtsanwältinnen in Partnerschaft und Notarinnen; gegründet 2011 von Silke Christmann und Hannah-Silvia Heise; etablierte Darmstädter Institution in juristischen Themenkomplexen. Partnerinnen: Silke Christmann (Rechtsanwältin & Notarin, Fachanwältin für Miet- und Wohnungseigentumsrecht; Schwerpunkte Grundstück-/Immobilienrecht, Handels- und Gesellschaftsrecht) und Hannah-Silvia Heise (Rechtsanwältin & Notarin, Mediatorin; Schwerpunkte Erbrecht, Familienrecht, General- und Vorsorgevollmacht, Betreuungs-/Patientenverfügungen, Testamentsvollstreckung). Kanzlei: Haardtring 369, 64295 Darmstadt; Registergericht Amtsgericht Frankfurt a. M. (Partnerschaftsregister PR 2000); Aufsicht Rechtsanwaltskammer Frankfurt a. M. und Notarkammer Frankfurt a. M.; Berufshaftpflicht bei Zurich Insurance plc.
 
 |sofware8 gGmbH (Darmstadt)
 |Forschung; NaC-Referenzsoftware; BPMN-Modellierung; wissenschaftliche Begleitung; Bildung/Transfer
 |Gemeinnützige gGmbH mit Zweckachsen Wissenschaft/Forschung und Bildung; Herausgeberin des Open-Source-Projekts „NaC — Notariat as Code".
 |===
+
+=== Konsortialpartner Christmann & Heise — Kanzleiprofil
+
+Christmann & Heise ist eine Rechtsanwalts- und Notarinnenkanzlei in Partnerschaft mit Sitz in Darmstadt (Haardtring 369, 64295 Darmstadt), gegründet 2011 durch Silke Christmann und Hannah-Silvia Heise. Die Kanzlei ist eine etablierte Darmstädter Institution in juristischen Themenkomplexen und begleitet private wie unternehmerische Mandantschaft mit Fachkompetenz und in persönlicher, vertrauensvoller Beratung.
+
+* *Silke Christmann* — Rechtsanwältin & Notarin, Fachanwältin für Miet- und Wohnungseigentumsrecht; als Rechtsanwältin spezialisiert auf Miet- und Wohnungseigentumsrecht, allgemeines Zivilrecht und Betreuungsrecht; als Notarin in den Schwerpunkten Grundstück- und Immobilienrecht sowie Handels- und Gesellschaftsrecht; seit 2016 in der Anwaltsausbildung der Referendare des Landgerichts Darmstadt tätig.
+* *Hannah-Silvia Heise* — Rechtsanwältin & Notarin, Mediatorin; als Rechtsanwältin spezialisiert auf Familienrecht, Erbrecht und Betreuungsrecht; als Notarin in den Schwerpunkten Erbrecht, Familienrecht, General- und Vorsorgevollmacht mit Betreuungs- und Patientenverfügungen; zudem als Testamentsvollstreckerin und Mediatorin tätig.
+
+Berufshaftpflichtversicherung bei Zurich Insurance plc; zuständige Aufsichtsbehörden Rechtsanwaltskammer Frankfurt a. M. (Bockenheimer Anlage 36, 60322 Frankfurt a. M.) und Notarkammer Frankfurt a. M.; Registergericht Amtsgericht Frankfurt a. M., Partnerschaftsregister PR 2000. Die Kanzlei unterliegt der Bundesrechtsanwaltsordnung (BRAO), Berufsordnung (BORA), Fachanwaltsordnung (FaO), Rechtsanwaltsvergütungsgesetz (RVG), der Bundesnotarordnung (BNotO), dem Beurkundungsgesetz (BeurkG) und der Dienstordnung für Notarinnen und Notare (DONot).
+
+*Bezug zum Vorhaben:* Als Notarinnen stehen Christmann & Heise für Beurkundungen von Rechtsgeschäften jeglicher Art, Beglaubigungen und sonstige notarielle Tätigkeiten zur Verfügung — exakt der Anwendungsraum, für den Notariat8 (N8) eine souveräne, schweigepflicht-konforme KI-Unterstützung aufbaut. Die Kanzlei liefert Domänenexpertise, Use Cases und anonymisierte Vorlagen/Schriftsätze für das Post-Training sowie die Governance- und Compliance-Rahmen (AI Act, DSGVO, Schweigepflicht § 203 StGB, Berufsrecht).
 
 .Transparenzhinweis
 [TIP]
@@ -202,3 +213,4 @@ Notar AI OS stärkt die Wettbewerbsfähigkeit des europäischen Rechtssektors du
 * *Wertschöpfungskette:* IPCEI-AI Value-Chain-Dokument (BMWE).
 * *Hardware:* NVIDIA DGX Station — https://www.nvidia.com/en-us/products/workstations/dgx-station/
 * *Referenzsoftware:* notariat8.de — „NaC — Notariat as Code".
+* *Konsortialpartner C&H:* https://christmann-heise.de — Kanzleiprofil, Notarinnen, Impressum (lokal archiviert).

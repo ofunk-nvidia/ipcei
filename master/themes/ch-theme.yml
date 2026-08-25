@@ -1,5 +1,6 @@
-# Christmann & Heise — neutral corporate theme (keine NVIDIA-Logos)
-# Fonts: DejaVu Sans (offen, systemweit). Farben: zurückhaltend, juristisch-konservativ.
+# Christmann & Heise — corporate theme (keine NVIDIA-Logos)
+# Markenfarbe C&H: #7a3674 (Pflaumen/Violett, aus Signet/Favicon).
+# Fonts: DejaVu Sans (offen, systemweit).
 
 font:
   catalog:
@@ -49,13 +50,13 @@ role:
     font_size: 0.85em
     font_style: italic
   version:
-    font_color: 1F3A5A
+    font_color: 7a3674
     font_size: $base_font_size_large
     font_style: bold
 vertical_rhythm: $base_line_height_length
 horizontal_rhythm: $base_line_height_length
 link:
-  font_color: 1F3A5A
+  font_color: 7a3674
 codespan:
   font_color: 6A1B1B
   font_family: CH Sans Mono
@@ -77,7 +78,7 @@ menu:
   font_style: bold
 heading:
   text_align: left
-  font_color: 1F3A5A
+  font_color: 7a3674
   font_family: CH Sans
   font_style: bold
   h1_font_size: floor($base_font_size * 2.2)
@@ -94,15 +95,18 @@ title-page:
   text-align: left
   background:
     color: FFFFFF
-  # kein Logo-Bild (C&H-Logo folgt separat); dezente Trennlinie als Akzent
+  logo:
+    image: image:../images/ch-signet.png[pdfwidth=2.2cm]
+    top: 8%
+    left: 0%
   title:
-    top: 38%
+    top: 42%
     left: 0%
     font-size: $heading_h1_font_size
-    font-color: 1F3A5A
+    font-color: 7a3674
     line-height: 1.05
   subtitle:
-    top: 52%
+    top: 56%
     left: 0%
     font-size: $heading_h3_font_size
     font-style: italic
@@ -192,8 +196,8 @@ image:
 prose:
   margin_bottom: $block_margin_bottom
 sidebar:
-  background_color: F2F5F8
-  border_color: D6DEE6
+  background_color: F4EEF2
+  border_color: D9C9DD
   border_radius: $base_border_radius
   border_width: $base_border_width
   padding: [$vertical_rhythm, $horizontal_rhythm * 1.25, $vertical_rhythm, $horizontal_rhythm * 1.25]
@@ -227,7 +231,7 @@ table:
   head:
     font_style: bold
     border_bottom_width: $base_border_width * 2.5
-    background_color: EEF2F6
+    background_color: EFE5EF
 footer:
   height: $base_line_height_length * 2
   line_height: 1
