@@ -1,11 +1,12 @@
-# Technisches Konzept – Notar AI OS (Arbeitstitel)
+# Technisches Konzept – Notariat8 (N8) / Notar AI OS
 
-> Souveränes lokales KI-Betriebssystem für Notariate / Rechtsanwälte
-> Post-training eines Open-Source-Nemotron-Modells mit juristischen Texten & Vorlagen,
+> Souveränes lokales KI-Betriebssystem für Notariate / Rechtsanwälte.
+> Post-Training eines Open-Source-Nemotron-Modells mit juristischen Texten & Vorlagen,
 > betrieben auf einem **NVIDIA DGX Station** AI-Arbeitsplatz (vor Ort) anstelle eines
 > klassischen Windows-PCs. Schweigepflicht / DSGVO / AI Act konform.
+> Aufbauend auf dem Open-Source-Projekt **NaC — Notariat as Code** (notariat8.de).
 
-**Akronym-Vorschlag:** NAIOS  (Notar AI OS)  — alternativ SoLIA
+**Akronym:** Notariat8 (N8)   |   **Vorhaben:** Notar AI OS auf DGX Station
 
 ## 1. Problemstellung / Marktversagen
 
@@ -104,13 +105,16 @@ Architektur-Skizze (Value-Chain-orientiert):
 | Partner | Rolle | Value-Chain-Stufe |
 |---------|-------|-------------------|
 | **NVIDIA GmbH** (Konsortiallead) | Open-Source-Nemotron-Basis, Post-Training-Pipeline, Inferenz-Plattform (HW+SW-Stack), "Notar AI OS"-Plattform, Energieeffizienz, Lifecycle/Betrieb | (b), (c), (d), (e), (g) + Förderziel (e) |
-| **Christmann & Heise** (KMU) | Domäne Rechts/Notariat, Use Cases, anonymisierte juristische Texte/Vorlagen (Trainingsdaten), Governance, AI-Act/GDPR/Schweigepflicht-Compliance | (c), (f), (h) |
-| _(offen)_ Forschungseinrichtung | Rechtsinformatik / KI & Recht, Post-Training-Evaluation, juristische Benchmarks, Veröffentlichungen | (c), (e), Transfer |
+| **Christmann & Heise** (KMU, Darmstadt) | Domäne Rechts/Notariat, Use Cases, anonymisierte juristische Texte/Vorlagen (Trainingsdaten), Governance, AI-Act/GDPR/Schweigepflicht-Compliance | (c), (f), (h) |
+| **sofware8 gGmbH** (Forschung, Darmstadt) | Open-Source-Referenzsoftware **NaC — Notariat as Code**, BPMN-Prozessmodellierung notarieller Abläufe, SBOM/repo-governance, wissenschaftliche Begleitung, juristische Benchmarks, Bildung/Transfer | (e), (h), Transfer |
 
-> Zusammenarbeitsbonus gesichert: KMU (C&H) beteiligt + grenzüberschreitend ausbaubar
-> (Anbindung an europäische IPCEI-Teilnehmer / Rechtsinformatik-Partner).
-> Open-Source-Bonus: NVIDIA-Stack (NeMo, Triton, TensorRT-LLM, NIM) + ggf. Rechts-Modell
-> unter offener Lizenz (Prüfung mit C&H wegen Schweigepflicht-Daten).
+> Zusammenarbeitsbonus gesichert: KMU (C&H) beteiligt + Forschungseinrichtung (sofware8 gGmbH)
+> trägt ≥ 10 % und darf veröffentlichen.
+> Open-Source-Bonus: NVIDIA-Stack (NeMo, Triton, TensorRT-LLM, NIM) + NaC-Referenzsoftware +
+> Post-Training-Methodik + Benchmarks — **alles Open Source** (Apache-2.0/MIT).
+>
+> ⚠️ Transparenzhinweis: Oliver Funk (NVIDIA GmbH) ist Gesellschafter (100 %) der sofware8 gGmbH.
+> Diese Verbundenheit wird in der Skizze offen dargelegt und im Konsortialvertrag geregelt.
 
 ## 4. Arbeitspakete (Vorschlag, TRL 5 → 7/8)
 
@@ -136,10 +140,10 @@ Architektur-Skizze (Value-Chain-orientiert):
   Schriftsatz-Entwurf; Pilot im Kanzlei-/Notariats-Umfeld (C&H + Pilot-Notariat).
   → MS4: Demonstrator im Echtbetrieb TRL 8 (M30).
 
-- **AP5 – Governance, Transfer, Spill-over (C&H, Lead: C&H)**
-  Compliance-Dokumentation, Verwertungs- und Transferkonzept, Veröffentlichungen,
-  Fortbildung für den Rechtssektor, Open-Source-Bereitstellung der nicht-sensiblen
-  Komponenten. → MS5: Abschluss/Verwertung (M36).
+- **AP5 – Governance, Transfer, Spill-over, Open-Source-Verstetigung (sofware8 gGmbH, Lead: gGmbH; mit C&H)**
+  Compliance-Dokumentation, Verwertungs- und Transferkonzept, wissenschaftliche Veröffentlichungen,
+  Fortbildung für den Rechtssektor, Open-Source-Bereitstellung **aller** Komponenten über notariat8.de
+  (NaC-Referenzsoftware, Post-Training-Methodik, Benchmarks, SBOM). → MS5: Abschluss/Verwertung (M36).
 
 ## 5. TRL-Pfad
 - Start: TRL 5 (Komponenten im Labor: Inferenz-Stack + erstes Domänenmodell)
@@ -156,7 +160,19 @@ Architektur-Skizze (Value-Chain-orientiert):
 - Open-Source-Nemotron + offene Stack-Komponenten sichern Unabhängigkeit (kein Vendor-Lock-in)
   und Verstetigung — das post-trainierte Notar-KI-Modell kann von Dritten nachgenutzt werden.
 
-## 7. Anknüpfungspunkte an europäische Initiativen
+## 7. Budget (Speedboat, ca. 500 k€)
+
+| Position (grob) | Lead | Anteil (ca.) |
+|---|---|---|
+| Open-Source-Nemotron-Integration + Post-Training-Pipeline | NVIDIA | ~55 % |
+| DGX-Station-Plattform / Notar AI OS / Inferenz-Betrieb | NVIDIA | (in NVIDIA-Anteil) |
+| Domäne Recht/Notariat, Use Cases, anonym. Daten, Governance/Compliance | C&H | ~25 % |
+| NaC-Referenzsoftware, BPMN-Modellierung, wiss. Begleitung, Benchmarks, Transfer | sofware8 gGmbH | ~20 % |
+
+- Förderquote: NVIDIA bis 55 %, C&H bis 60 % (KMU-Deckel), sofware8 gGmbH bis 100 % (nichtwirtschaftlich).
+- Laufzeit: „Speedboat" — ggf. 24 statt 36 Monate (Richtlinie erlaubt agile/schnelle Vorhaben).
+
+## 8. Anknüpfungspunkte an europäische Initiativen
 - **8ra / IPCEI Cloud** — On-Prem-Appliance als Edge-Komponente eines europäischen
   Cloud-Edge-Continuums.
 - **IPCEI-CIC** — Compute-Infrastruktur-Continuum; lokales Inferencing als Edge-Workload.

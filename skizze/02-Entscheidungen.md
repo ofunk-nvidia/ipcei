@@ -15,6 +15,9 @@
 ### Frage 2 – KMU
 - ✅ Beantwortet: Christmann & Heise tritt als KMU-Partner bei.
 
+### Frage – Forschungspartner
+- ✅ sofware8 gGmbH / notariat8.de (siehe oben).
+
 ### Frage – Technischer Scope / Use Case
 - ✅ **Lokale On-Premise-KI-Inferenz für den Rechts-/Notariatssektor**
 - Begründung: Anwälte/Notare dürfen wegen Schweigepflicht (§ 203 StGB) / DSGVO keine
@@ -36,12 +39,47 @@
 - Arbeitstitel/Akronym: **NAIOS** (Notar AI OS) — alt: SoLIA
 - Details: siehe `03-Technisches-Konzept.md`
 
-### Noch offen (siehe 01-Offene-Fragen.md)
-- Lead-Rolle (NVIDIA GmbH als Konsortiallead?) — Frage 5
-- Weitere Partner (Forschungseinrichtung, weitere Industrie) — Frage 6
-- Konkrete Technologien/Demonstrator/TRL-Pfad — Fragen 2–4
-- Budget & Eigenanteil — Fragen 8–10
-- Open-Source-Strategie — Frage 11
-- Souveränitäts-Narrativ — Frage 12
-- Anknüpfung 8ra / IPCEI-CIC / IPCEI AST — Frage 13
-- Akronym / Vorhabenbezeichnung / Projektleitung — Fragen 15–17
+### Frage 1 – Konsortiallead
+- ✅ **NVIDIA GmbH = Konsortiallead** (Unternehmen der gewerblichen Wirtschaft, DE-Niederlassung).
+- Begründung (Richtlinie Nr. 3): Verbundprojekt Pflicht; Konsortialleitung soll durch
+  Unternehmen wahrgenommen werden. NVIDIA als Plattform-/Technologiegeber ist natürlicher Lead.
+
+### Frage 2 / 4 – Forschungspartner & Akronym
+- ✅ **Forschungspartner: sofware8 gGmbH / notariat8.de** (Open-Source-Projekt „NaC — Notariat as Code").
+  - gGmbH, Sitz Darmstadt (Schwanenstr. 15, 64297 Darmstadt); Zweckachsen Wissenschaft/Forschung + Bildung.
+  - Geschäftsführerin: Jasmin Reus; Gesellschafter: Oliver Funk (100 %).
+  - Qualifiziert als Forschungseinrichtung im Sinne der Richtlinie (Nr. 5.5): nichtwirtschaftliche
+    Tätigkeit bis zu 100 % förderfähig; bei Kostenbasis mind. 10 % Eigenanteil.
+  - Liefert: Open-Source-Referenz/Infrastruktur (NaC), Prozessmodellierung (BPMN), SBOM/Governance,
+    wissenschaftliche Begleitung, Veröffentlichungen, Bildung/Transfer.
+- ✅ **Akronym: Notariat8 (kurz N8)** — angelehnt an bestehendes Projekt notariat8.de / NaC.
+  - Langfassung (≤ 250 Zeichen): „Notariat8 — souveränes, lokales KI-Betriebssystem (Notar AI OS)
+    für Notariate und Rechtsanwälte: Post-Training eines Open-Source-Nemotron-Modells mit
+    juristischen Texten und Vorlagen, betrieben auf NVIDIA DGX Station als AI-Arbeitsplatz
+    anstelle eines Windows-PCs; schweigepflicht- und DSGVO-konform."
+
+### Frage 3 – Budget
+- ✅ **Gesamtvolumen ca. 500 k€** („Speedboat"; Richtlinie erlaubt kurze/ kleine Vorhaben ausdrücklich).
+- Förderquote: NVIDIA 25 % Basis + 15 pp Zusammenarbeit + 15 pp Open-Source = bis **55 %**;
+  C&H (KMU) gedeckelt bei **60 %**; sofware8 gGmbH (Forschung) bis **100 %** (nichtwirtschaftlich).
+- Grobe Aufteilung (zu verfeinern): NVIDIA ~55 %, C&H ~25 %, sofware8 gGmbH ~20 %.
+
+### Frage 5 – Open-Source
+- ✅ **Alles Open Source** — Nemotron-Basis, Post-Training-Pipeline, Notar AI OS-Plattform,
+  NaC-Referenzsoftware, Dienst-Schnittstellen, Methodik, Benchmarks.
+- Lizenzen: Apache-2.0 / MIT für Code; Modellgewichte nach Nemotron-Basislizenz bzw. offen;
+  SBOM & repo-governance (wie von notariat8.de bereits vorgesehen).
+- Schweigepflicht-relevante Trainingsdaten (C&H) bleiben geschützt; nur anonymisierte/synthetische
+  Daten und die daraus abgeleiteten Methoden werden offen.
+
+### ⚠️ Transparenzhinweis (in Skizze offenlegen)
+- Oliver Funk ist Angestellter NVIDIA GmbH **und** Gesellschafter (100 %) der sofware8 gGmbH.
+  Diese Verbundenheit ist in der Skizze transparent darzustellen (Richtlinie fordert Transparenz;
+  Beihilfetransparenzdatenbank ab 100 k€). Konsortialvertrag regelt Vertrauensregelung.
+
+### Konsortium (finaler Stand)
+| Partner | Rolle | Rechtlicher Status | Förderquote |
+|---|---|---|---|
+| **NVIDIA GmbH** | Konsortiallead; Open-Source-Nemotron, Post-Training, DGX-Station-Plattform, Notar AI OS | Unternehmen gewerbl. Wirtschaft | bis 55 % |
+| **Christmann & Heise** (Darmstadt) | KMU; Domäne Recht/Notariat, Use Cases, anonym. Daten, Governance/Compliance | KMU (Kanzlei) | bis 60 % |
+| **sofware8 gGmbH** (Darmstadt) | Forschung; NaC-Referenzsoftware, BPMN-Prozessmodellierung, wiss. Begleitung, Bildung/Transfer | Forschungseinrichtung (gGmbH) | bis 100 % (nichtwirtschaftlich) |
