@@ -23,7 +23,14 @@
 - C&H: Domäne Recht/Notariat, Use Cases, (anonymisierte) Daten, Governance/Compliance
 - Mappt auf Value-Chain (c) sektorspez. Modelle + (d) Betrieb + (f) KI-Dienste +
   (g) Cloud-Edge-Continuum + (h) Governance; + Förderziele (c) OSS, (e) Energieeffizienz.
-- Arbeitstitel/Akronym: **SoLIA** – Souveräne Lokale Inferenz für Anwälte/Notare
+- **Technischer Kern:** Post-Training eines **Open-Source-Nemotron-Modells** mit
+  juristischen Texten & Notariatsvorlagen → **„Notar AI OS"** (offenes lokales
+  KI-Betriebssystem für Notariate).
+- NVIDIA: Open-Source-Nemotron-Basis + Post-Training-Pipeline + Inferenz-Plattform + OS.
+- C&H: juristische Texte/Vorlagen (anonymisiert), Use Cases, Governance.
+- Mappt erweitert auf (b) Basismodelle + (c) sektorspez. Modell + (d) Betrieb +
+  (e) offene Plattform + (f) KI-Dienste + (g) Cloud-Edge + (h) Governance.
+- Arbeitstitel/Akronym: **NAIOS** (Notar AI OS) — alt: SoLIA
 - Details: siehe `03-Technisches-Konzept.md`
 
 ### Noch offen (siehe 01-Offene-Fragen.md)
