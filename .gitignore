@@ -1,3 +1,8 @@
 # Pi agent local state
 .pi/
 node_modules/
+# Python
+__pycache__/
+*.pyc
+# AsciiDoc build temp (keep final PDFs)
+build/**/*.tmp

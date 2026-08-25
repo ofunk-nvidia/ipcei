@@ -1,0 +1,204 @@
+= Notariat8 (N8) — Souveränes lokales KI-Betriebssystem für Notariate
+:subtitle: Vorhabenskizze zur Förderrichtlinie IPCEI-AI (BAnz AT 27.07.2026 B1), Stichtag 31.10.2026
+:revremark: Entwurf zur Konsortiums-Abstimmung
+:revdate: 2026-08-25
+:revnumber: 0.2
+:author: Hannah-Silvia Heise
+:email: h.heise@christmann-heise.de
+:doctype: book
+:title-page:
+:toc:
+:toclevels: 3
+:icons: font
+:sectnums:
+:lang: de
+
+== Zusammenfassung (Executive Summary)
+
+* `Entscheidung:` Aufbau eines souveränen, lokalen KI-Betriebssystems („Notar AI OS") für Notariate und Rechtsanwälte durch Post-Training eines Open-Source-Nemotron-Modells mit juristischen Texten und Vorlagen, betrieben auf einem NVIDIA DGX Station als AI-Arbeitsplatz anstelle eines klassischen Windows-PCs.
+* `Warum jetzt:` Rechtsanwälte und Notare dürfen wegen der Schweigepflicht (§ 203 StGB) und der DSGVO keine Public-Cloud-KI-Endpunkte nutzen. Der gesamte Rechtssektor ist damit von moderner KI de facto abgeschnitten — ein akutes europäisches Markt-/Systemversagen, das die Förderrichtlinie IPCEI-AI adressiert.
+* `Kernbeitrag:` ein offenes, vor-Ort lauffähiges KI-Betriebssystem (Notar AI OS) auf Basis von Open-Source-Nemotron, Post-Training auf juristische Domäne, lokale Inferenz auf DGX Station, ergänzt um die Open-Source-Referenzsoftware „NaC — Notariat as Code".
+* `Konsortium:` NVIDIA GmbH (Konsortiallead, Plattform/Modell), Christmann & Heise (KMU, Domäne Recht/Notariat, Governance), sofware8 gGmbH (Forschung, NaC-Referenzsoftware, Transfer). Alle Partner in Darmstadt.
+* `Empfohlene Richtung:` Freigabe der Skizze zur Einreichung über easy-Online zum Stichtag 31.10.2026; Budget ca. 500 k€ („Speedboat"), Laufzeit 24 Monate, Open Source für alle Komponenten.
+
+== Strategische Ausgangslage und Problembeschreibung
+
+=== Markt- und Systemversagen im Rechtssektor
+
+Rechtsanwälte und Notare in Deutschland und der EU unterliegen der gesetzlichen Schweigepflicht (§ 203 StGB), Berufsgeheimnissen und der DSGVO. Mandantendaten dürfen weder zum Inferieren noch zum Fine-Tuning an Public-Cloud-KI-Endpunkte (US-Hyperscaler, öffentliche LLM-APIs) übermittelt werden. Damit ist der Zugriff auf moderne KI-Fähigkeiten — Vertragsprüfung, juristische Recherche, Beurkundungs-Entwurf, Norm-Monitoring — für den gesamten Rechtssektor de facto versperrt.
+
+Es existiert derzeit kein souveränes, vor-Ort lauffähiges, wirtschaftlich betreibbares Inferenzangebot für Kanzleien und Notariate. Dies ist ein ernsthaftes Markt- und Systemversagen im Sinne der IPCEI-Kriterien: eine strukturelle Lücke in der europäischen Wertschöpfungskette, die ohne staatliche Förderung nicht geschlossen wird, da das wirtschaftliche Risiko für einzelne Akteure zu hoch und die Open-Source-Verstetigung ohne Förderung nicht tragbar ist.
+
+=== Bezug zu den förderpolitischen Zielen des IPCEI-AI
+
+Das Vorhaben adressiert mehrere Förderziele der Richtlinie (Nr. 1) gleichzeitig:
+
+* (a) Trainingstechnologien für föderierte KI-Modelle der nächsten Generation — Post-Training-Pipeline für ein sektorspezifisches Modell;
+* (c) Open-Source-Komponenten und Aufbau von Open-Source-Communities — alle Komponenten werden offen bereitgestellt;
+* (e) energieeffiziente KI-Technologien — lokale Inferenz auf effizienten GPUs statt permanenter Cloud-Roundtrips;
+* (f) neue, innovative KI-Services — notarielle KI-Dienste;
+* (h) übergreifende Vorhaben zu Governance, Koordinierung, Transfer — Vertrauenswürdige KI, AI-Act-/DSGVO-/Schweigepflicht-Konformität.
+
+=== Gegenstand der Förderung (Value-Chain-Stufen)
+
+Das Vorhaben besetzt die Stufen (b) souveräne Basismodelle, (c) souveräne sektorspezifische Modelle, (d) KI-Bereitstellung und -Betrieb, (e) offene Plattformen für KI, (f) KI-Dienste, (g) Cloud- und Edge-Technologien sowie (h) übergreifende Governance — und damit den Kern der in der Richtlinie ausgewiesenen Wertschöpfungskette.
+
+== Stand von Wissenschaft und Technik
+
+Große Sprachmodelle (LLMs) haben in den letzten Jahren erhebliche Fortschritte in Sprachverständnis, Texterzeugung und Schlussfolgerung erreicht. Für juristische Anwendungen sind jedoch drei Eigenschaften kritisch, die öffentliche Modelle nicht erfüllen:
+
+. *Lokalität & Souveränität:* Modelle und Inferenz müssen vor Ort betrieben werden, um Schweigepflicht und DSGVO zu wahren.
+. *Domänenexpertise:* Juristische Präzision, korrekte Normzitierung, Vermeidung von Halluzinationen bei Rechtsquellen.
+. *Betreibbarkeit:* Einrichtung, die ohne spezialisiertes IT-Personal in einem Notariat lauffähig ist.
+
+Open-Source-Basismodelle (u. a. NVIDIAs Nemotron-Familie) sind in Europa verfügbar und eröffnen erstmals die Möglichkeit, ein souveränes sektorspezifisches Modell ohne Abhängigkeit von Drittstaaten-Anbietern aufzubauen. Die NVIDIA-DGX-Station-Appliance macht lokale Inferenz großer Modelle wirtschaftlich plausibel (748 GB kohärenter Speicher für lange juristische Kontexte, MIG für Mehrplatzbetrieb).
+
+== Abgrenzung zu anderen laufenden Vorhaben und Synergien
+
+Bestehende KI-Angebote für den Rechtssektor basieren durchgängig auf Cloud-APIs und sind damit für Notariate nicht nutzbar. On-Prem-Lösungen fehlen bislang. Das Vorhaben grenzt sich ab durch:
+
+* konsequenten On-Prem-Ansatz (kein Datenabfluss),
+* Open-Source-Basismodell (Nemotron) statt proprietärer US-Modelle,
+* Integration in die Open-Source-Referenzsoftware „NaC — Notariat as Code" (notariat8.de).
+
+Synergien bestehen mit den europäischen IPCEI-Nachbarinitiativen (siehe Kapitel Integrierbarkeit).
+
+== Neuheit und Attraktivität des Lösungsansatzes
+
+* *Notar AI OS:* ein appliance-artiges, lokales KI-Betriebssystem, das den Windows-PC des Notars durch einen NVIDIA DGX Station als AI-Arbeitsplatz ersetzt.
+* *Post-Training eines Open-Source-Nemotron-Modells* mit juristischen Texten und Notariatsvorlagen zu einem sektorspezifischen Rechts-KI-Modell.
+* *NaC-Referenzsoftware* als offene Prozessschicht für notarielle Abläufe (BPMN-Modellierung, SBOM, repo-governance).
+* *Alles Open Source* — Plattform, Methodik, Benchmarks und Referenzsoftware; Schweigepflicht-relevante Trainingsdaten bleiben geschützt.
+
+== Integrierbarkeit in das IPCEI-AI und europäische Initiativen
+
+Das Vorhaben ist so angelegt, dass es sich in das integrierte europäische IPCEI-AI einfügt:
+
+* *8ra / IPCEI Cloud:* die DGX-Station-Appliance kann als Edge-Komponente in einen europäischen Cloud-Edge-Continuum eingebettet werden.
+* *IPCEI-CIC (Compute Infrastructure Continuum):* lokales Inferencing als Edge-Workload im Compute-Continuum.
+* *IPCEI AST (Advanced Semiconductor Technologies):* falls Hardware-Komponenten adressiert werden, effiziente Beschleuniger.
+
+Grenzüberschreitende Kollaborationen sind bis Projektstart etablierbar (Anbindung an europäische IPCEI-Teilnehmer und Rechtsinformatik-Partner).
+
+== Qualifikation und Expertise der Antragsteller
+
+[cols="28%,32%,40%"]
+|===
+|Partner |Rolle |Qualifikation
+
+|NVIDIA GmbH
+|Konsortiallead; Plattform, Open-Source-Nemotron, Post-Training, DGX Station, Notar AI OS
+|Unternehmen der gewerblichen Wirtschaft mit Niederlassung in Deutschland; führender Anbieter von AI-Computing-Plattformen; Open-Source-KI-Stack (NeMo, Triton, TensorRT-LLM, NIM).
+
+|Christmann & Heise (KMU, Darmstadt)
+|Domäne Recht/Notariat; Use Cases; anonymisierte Trainingsdaten; Governance/Compliance
+|Rechtsanwaltskanzlei mit Partnerin Hannah-Silvia Heise; Expertise in Rechtsberatung, Notariat, IT-Recht, Datenschutz, AI-Act-Konformität.
+
+|sofware8 gGmbH (Darmstadt)
+|Forschung; NaC-Referenzsoftware; BPMN-Modellierung; wissenschaftliche Begleitung; Bildung/Transfer
+|Gemeinnützige gGmbH mit Zweckachsen Wissenschaft/Forschung und Bildung; Herausgeberin des Open-Source-Projekts „NaC — Notariat as Code".
+|===
+
+.Transparenzhinweis
+[TIP]
+====
+Oliver Funk (NVIDIA GmbH) ist Gesellschafter (100 %) der sofware8 gGmbH. Diese Verbundenheit wird offen dargelegt und im Konsortialvertrag durch eine Vertrauensregelung abgesichert.
+====
+
+== Detaillierter Arbeitsplan
+
+Die Laufzeit ist als „Speedboat" auf 24 Monate ausgelegt (Richtlinie erlaubt agile/kurze Vorhaben). Der TRL-Pfad verläuft von TRL 5 (Komponenten im Labor) über TRL 6/7 (Appliance im relevanten Umfeld) zu TRL 8 (Demonstrator im Echtbetrieb).
+
+=== AP1 — Anforderungs- & Governance-Framework (Lead: Christmann & Heise)
+
+Anforderungskatalog für Notariat/Kanzlei, AI-Act-Risikoklassifikation, Schweigepflicht-/DSGVO-Konzept, Audit- und Nachvollziehbarkeitsanforderungen.
+
+* *Meilenstein MS1 (M6):* freigegebener Anforderungs- und Compliance-Rahmen.
+* *Ressourcen:* C&H (Lead), Mitwirkung NVIDIA, sofware8 gGmbH.
+
+=== AP2 — Post-Training eines Open-Source-Nemotron-Modells zum Notar-KI-Modell (Lead: NVIDIA)
+
+Basis: Open-Source-Nemotron. Post-Training (SFT/DPO/RAG) auf juristischen Texten und Notariatsvorlagen (anonymisierte C&H-Daten + öffentliche Rechtsquellen). Evaluation auf juristischen Benchmarks (Zitattreue, Halluzinationsrate, Legal-QA). Veröffentlichung der Methodik und nicht-sensibler Komponenten als Open Source.
+
+* *Meilenstein MS2 (M12):* getestetes Notar-KI-Modell, TRL 6.
+* *Ressourcen:* NVIDIA (Lead), sofware8 gGmbH (Evaluation/Benchmarks), C&H (Daten/Expertise).
+
+=== AP3 — Notar AI OS: lokale Inferenz- & Betriebsplattform (Lead: NVIDIA)
+
+On-Prem-Appliance auf NVIDIA DGX Station (Triton Inference Server, TensorRT-LLM, NIM, NeMo Guardrails); offene Dienst-Plattform („OS") mit APIs, Guardrails, Audit-Logs; Lifecycle (Update, Monitoring, Modell-Austausch) ohne Datenabfluss.
+
+* *Meilenstein MS3 (M18):* betriebsfähiges Notar AI OS, TRL 7.
+* *Ressourcen:* NVIDIA (Lead), Mitwirkung C&H (Betriebssicht).
+
+=== AP4 — Notariats-KI-Dienste & Demonstrator (Lead: Christmann & Heise)
+
+Dienste auf dem Notar AI OS: Beurkundungs-Entwurf, Vertragsprüfung, Register-/Norm-Recherche, Schriftsatz-Entwurf; Pilot im Kanzlei-/Notariats-Umfeld (C&H + Pilot-Notariat).
+
+* *Meilenstein MS4 (M22):* Demonstrator im Echtbetrieb, TRL 8.
+* *Ressourcen:* C&H (Lead), NVIDIA (Dienste-Integration).
+
+=== AP5 — Governance, Transfer, Spill-over, Open-Source-Verstetigung (Lead: sofware8 gGmbH)
+
+Compliance-Dokumentation, Verwertungs- und Transferkonzept, wissenschaftliche Veröffentlichungen, Fortbildung für den Rechtssektor, Open-Source-Bereitstellung aller Komponenten über notariat8.de (NaC-Referenzsoftware, Post-Training-Methodik, Benchmarks, SBOM).
+
+* *Meilenstein MS5 (M24):* Abschluss/Verwertung.
+* *Ressourcen:* sofware8 gGmbH (Lead), C&H (Mitwirkung).
+
+== Laufzeit und Finanzierungskonzept
+
+* *Laufzeit:* 24 Monate (Speedboat).
+* *Gesamtvolumen:* ca. 500 k€.
+* *Beihilfeart:* nicht rückzahlbarer Zuschuss, Anteilfinanzierung (Art. 5 Abs. 2 a AGVO).
+* *Förderquote:* NVIDIA GmbH bis 55 % (Basis 25 % + 15 pp Zusammenarbeit + 15 pp Open-Source); Christmann & Heise bis 60 % (KMU-Deckel); sofware8 gGmbH bis 100 % (nichtwirtschaftliche Forschungstätigkeit, Nr. 5.5 der Richtlinie).
+* *Einzelzuwendung:* < 25 Mio. € pro Unternehmen und Vorhaben (Art. 4 Abs. 1 i AGVO) — wird deutlich unterschritten.
+
+=== Grobe Finanzplanung
+
+[cols="40%,20%,20%,20%"]
+|===
+|Position (grob) |Lead |Anteil (ca.) |Förderbar (ca.)
+
+|Open-Source-Nemotron-Integration + Post-Training-Pipeline |NVIDIA |55 % |bis 55 %
+|DGX-Station-Plattform / Notar AI OS / Inferenz-Betrieb |NVIDIA |(in NVIDIA-Anteil) |bis 55 %
+|Domäne Recht/Notariat, Use Cases, anonym. Daten, Governance/Compliance |C&H |25 % |bis 60 %
+|NaC-Referenzsoftware, BPMN-Modellierung, wiss. Begleitung, Benchmarks, Transfer |sofware8 gGmbH |20 % |bis 100 %
+|===
+
+*Eigenanteil:* nachweislich finanzierbar (Bonitätsnachweis je Partner); der Eigenanteil wird aus eigenen Mitteln bzw. (bei der gGmbH) aus gemeinnützigen Zwecken getragen.
+
+== Verwertungs- und Transferkonzept
+
+* *Wirtschaftliche Erfolgsaussichten:* Notar AI OS wird als offene Plattform vertrieben; kommerzielle Verwertung über Dienstleistungen, Support, Modellpflege und Appliance-Betrieb (NVIDIA, C&H). Der Rechtssektor (ca. 20.000 Notare und ca. 170.000 Rechtsanwälte in der EU) ist ein erheblicher Markt.
+* *Wissenschaftliche/technische Erfolgsaussichten:* Veröffentlichung der Post-Training-Methodik, juristischer Benchmarks und der NaC-Referenzsoftware; Anschlussfähigkeit an Rechtsinformatik-Forschung.
+* *Anschlussfähigkeit:* Einbettung in 8ra / IPCEI-CIC; Übertragbarkeit auf weitere reglementierte Sektoren (Steuerberatung, Wirtschaftsprüfung, Gesundheitswesen).
+
+== Notwendigkeit und Angemessenheit staatlicher Förderung
+
+Das Vorhaben trägt erhebliches technisches und wirtschaftliches Risiko (Aufbau eines sektorspezifischen Modells, Betriebsplattform und Referenzsoftware) und stellt wesentliche Ergebnisse als Open Source breit zur Verfügung. Ohne staatliche Förderung ist die Open-Source-Verstetigung für die beteiligten KMU und die gGmbH wirtschaftlich nicht tragbar; das Marktversagen im Rechtssektor bliebe bestehen. Die Förderung ist daher notwendig und angemessen.
+
+== Mittel- bis langfristige Wettbewerbsfähigkeit
+
+Notar AI OS stärkt die Wettbewerbsfähigkeit des europäischen Rechtssektors durch eine souveräne, offene und vor-Ort betreibbare KI-Plattform. Wertschöpfung und Verwertung bleiben in Deutschland und der EU (Darmstadt). Differenzierung gegenüber Drittstaaten-Angeboten durch konsequente Souveränität, Schweigepflicht-Konformität und Offenheit.
+
+== Spill-over-Effekte und Transfermaßnahmen
+
+* *Transfer:* Fortbildung und Weiterbildung für Notare/Rechtsanwälte, Veröffentlichungen, Open-Source-Community auf notariat8.de.
+* *Spill-over:* Übertragbarkeit der Plattform auf weitere reglementierte Sektoren; Methodik für andere sektorspezifische Modelle nutzbar; Stärkung der europäischen KI-Souveränität über den Förderkreis hinaus.
+
+== Formalia
+
+* *TRL:* Start TRL 5 → Ziel TRL 8.
+* *KPIs:* Zitattreue, Halluzinationsrate, Inferenzlatenz, Anzahl notarieller Dienste, Anzahl Pilot-Notariate, Open-Source-Downloads, Transferveranstaltungen.
+* *Arbeitsplätze:* Aufbau und Sicherung von Arbeitsplätzen in Darmstadt (NVIDIA, C&H, sofware8 gGmbH) und im erweiterten europäischen Rechtssektor.
+* *KMU-/Start-up-Beteiligung:* Christmann & Heise als KMU; sofware8 gGmbH als junge gemeinnützige Forschungseinrichtung.
+* *Open-Source-Strategie:* alle Komponenten unter Apache-2.0/MIT (Code) bzw. offener Modelllizenz; SBOM und repo-governance über notariat8.de.
+
+== Quellen
+
+* *Förderrichtlinie:* BAnz AT 27.07.2026 B1 — Bekanntmachung des BMWE vom 26.06.2026 zur Förderung von innovativen Vorhaben im Rahmen des IPCEI-AI.
+* *Infoveranstaltung:* 85_260714_Info_IPCEI-AI.pdf (BMWE, 14.07.2026).
+* *Zusammenfassung:* Zusammenfassung IPCEI AI Förderung.pdf (VDI).
+* *AGVO:* Verordnung (EU) Nr. 651/2014 (Allgemeine Gruppenfreistellungsverordnung).
+* *Wertschöpfungskette:* IPCEI-AI Value-Chain-Dokument (BMWE).
+* *Hardware:* NVIDIA DGX Station — https://www.nvidia.com/en-us/products/workstations/dgx-station/
+* *Referenzsoftware:* notariat8.de — „NaC — Notariat as Code".

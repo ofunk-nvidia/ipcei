@@ -1,0 +1,255 @@
+# Christmann & Heise — neutral corporate theme (keine NVIDIA-Logos)
+# Fonts: DejaVu Sans (offen, systemweit). Farben: zurückhaltend, juristisch-konservativ.
+
+font:
+  catalog:
+    CH Sans:
+      normal: ../fonts/DejaVuSans.ttf
+      bold: ../fonts/DejaVuSans-Bold.ttf
+      italic: ../fonts/DejaVuSans.ttf
+      bold_italic: ../fonts/DejaVuSans-Bold.ttf
+    CH Sans Mono:
+      normal: ../fonts/DejaVuSansMono.ttf
+      bold: ../fonts/DejaVuSansMono-Bold.ttf
+      italic: ../fonts/DejaVuSansMono.ttf
+      bold_italic: ../fonts/DejaVuSansMono-Bold.ttf
+page:
+  background_color: FFFFFF
+  layout: portrait
+  initial_zoom: FitH
+  margin: [2cm, 2cm, 2cm, 2cm]
+  size: A4
+base:
+  text_align: justify
+  font_color: 222222
+  font_family: CH Sans
+  font_size: 10
+  line_height_length: 13
+  line_height: $base_line_height_length / $base_font_size
+  font_size_large: round($base_font_size * 1.2)
+  font_size_small: round($base_font_size * 0.85)
+  font_size_min: $base_font_size * 0.75
+  font_style: normal
+  border_color: E2E2E2
+  border_radius: 3
+  border_width: 0.5
+role:
+  lead:
+    font_size: $base_font_size_large
+  line-through:
+    text_decoration: line-through
+  underline:
+    text_decoration: underline
+  big:
+    font_size: $base_font_size_large
+  small:
+    font_size: $base_font_size_small
+  subtitle:
+    font_color: 5A6B7B
+    font_size: 0.85em
+    font_style: italic
+  version:
+    font_color: 1F3A5A
+    font_size: $base_font_size_large
+    font_style: bold
+vertical_rhythm: $base_line_height_length
+horizontal_rhythm: $base_line_height_length
+link:
+  font_color: 1F3A5A
+codespan:
+  font_color: 6A1B1B
+  font_family: CH Sans Mono
+button:
+  content: "[\u2009%s\u2009]"
+  font_style: bold
+kbd:
+  background_color: F5F5F5
+  border_color: CCCCCC
+  border_offset: 2
+  border_radius: 2
+  border_width: 0.5
+  font_family: $codespan_font_family
+mark:
+  background_color: FFF3CD
+  border_offset: 1
+menu:
+  caret_content: " <font size=\"1.15em\" color=\"#6A1B1B\">\u203a</font> "
+  font_style: bold
+heading:
+  text_align: left
+  font_color: 1F3A5A
+  font_family: CH Sans
+  font_style: bold
+  h1_font_size: floor($base_font_size * 2.2)
+  h2_font_size: floor($base_font_size * 1.5)
+  h3_font_size: round($base_font_size * 1.18)
+  h4_font_size: $base_font_size_large
+  h5_font_size: $base_font_size
+  h6_font_size: $base_font_size_small
+  line_height: 1.05
+  margin_top: $vertical_rhythm * 0.5
+  margin_bottom: $vertical_rhythm * 0.9
+  min_height_after: $base_line_height_length * 1.5
+title-page:
+  text-align: left
+  background:
+    color: FFFFFF
+  # kein Logo-Bild (C&H-Logo folgt separat); dezente Trennlinie als Akzent
+  title:
+    top: 38%
+    left: 0%
+    font-size: $heading_h1_font_size
+    font-color: 1F3A5A
+    line-height: 1.05
+  subtitle:
+    top: 52%
+    left: 0%
+    font-size: $heading_h3_font_size
+    font-style: italic
+    font-color: 5A6B7B
+    line-height: 1.2
+  authors:
+    content:
+      name_only: "{author}"
+    margin-top: $base_font_size * 2.5
+    font-size: $base_font_size_large
+    font-color: 222222
+  revision:
+    content: "Version {revnumber} | {revdate} | {revremark}"
+    top: 88%
+    left: 0%
+    font-size: $base_font_size
+    font-color: 5A6B7B
+block:
+  margin_bottom: $vertical_rhythm
+caption:
+  align: left
+  font_size: $base_font_size * 0.95
+  font_style: italic
+  margin_inside: $vertical_rhythm / 3
+  margin_outside: 0
+abstract:
+  font_color: 333333
+  font_size: $role_lead_font_size
+  line_height: 1.4
+  font_style: italic
+  first_line_font_style: bold
+  title:
+    text_align: center
+    font_color: $heading_font_color
+    font_size: $heading_h4_font_size
+    font_style: $heading_font_style
+admonition:
+  column_rule_color: $base_border_color
+  column_rule_width: $base_border_width
+  padding: [$vertical_rhythm / 3.0, $horizontal_rhythm, $vertical_rhythm / 3.0, $horizontal_rhythm]
+  label:
+    text_transform: uppercase
+    font_style: bold
+quote:
+  font_size: $base_font_size_large
+  border_color: $base_border_color
+  border_width: 0
+  border_left_width: $horizontal_rhythm / 3
+  padding: [$vertical_rhythm / 4, $horizontal_rhythm, $vertical_rhythm / 4, $horizontal_rhythm + $quote_border_left_width / 2]
+  cite:
+    font_size: $base_font_size_small
+    font_color: $role_subtitle_font_color
+verse:
+  font_size: $quote_font_size
+  border_color: $quote_border_color
+  border_width: $quote_border_width
+  border_left_width: $quote_border_left_width
+  padding: $quote_padding
+  cite:
+    font_size: $quote_cite_font_size
+    font_color: $quote_cite_font_color
+code:
+  font_color: $base_font_color
+  font_family: $codespan_font_family
+  font_size: ceil($base_font_size)
+  padding: $code_font_size
+  line_height: 1.25
+  line_gap: 3.8
+  background_color: F6F6F6
+  border_color: CCCCCC
+  border_radius: $base_border_radius
+  border_width: 0.75
+conum:
+  font_family: $codespan_font_family
+  font_color: $codespan_font_color
+  font_size: $base_font_size
+  line_height: 4 / 3
+  glyphs: circled
+example:
+  border_color: $base_border_color
+  border_radius: $base_border_radius
+  border_width: 0.75
+  background_color: $page_background_color
+  padding: [$vertical_rhythm, $horizontal_rhythm, $vertical_rhythm, $horizontal_rhythm]
+image:
+  align: left
+prose:
+  margin_bottom: $block_margin_bottom
+sidebar:
+  background_color: F2F5F8
+  border_color: D6DEE6
+  border_radius: $base_border_radius
+  border_width: $base_border_width
+  padding: [$vertical_rhythm, $horizontal_rhythm * 1.25, $vertical_rhythm, $horizontal_rhythm * 1.25]
+  title:
+    text_align: center
+    font_color: $heading_font_color
+    font_size: $heading_h4_font_size
+    font_style: $heading_font_style
+thematic_break:
+  border_color: $base_border_color
+  border_style: solid
+  border_width: $base_border_width
+  padding: [$vertical_rhythm * 0.5, 0]
+list:
+  indent: $horizontal_rhythm * 1.5
+  marker_font_family: CH Sans
+  item_spacing: $vertical_rhythm / 2
+description_list:
+  term_font_style: bold
+  term_spacing: $vertical_rhythm / 4
+  description_indent: $horizontal_rhythm * 1.25
+callout_list:
+  margin_top_after_code: -$block_margin_bottom / 2
+  marker_font_family: CH Sans
+table:
+  background_color: $page_background_color
+  border_color: DDDDDD
+  border_width: $base_border_width
+  grid_width: $base_border_width
+  cell_padding: 3
+  head:
+    font_style: bold
+    border_bottom_width: $base_border_width * 2.5
+    background_color: EEF2F6
+footer:
+  height: $base_line_height_length * 2
+  line_height: 1
+  recto:
+    right:
+      content: "{page-number} / {page-count}"
+      font_color: 5A6B7B
+      font_size: $base_font_size_small
+  verso:
+    left:
+      content: "{page-number} / {page-count}"
+      font_color: 5A6B7B
+      font_size: $base_font_size_small
+header:
+  height: $base_line_height_length * 1.5
+  recto:
+    right:
+      content: "{document-title}"
+      font_color: 8A97A3
+      font_size: $base_font_size_small
+  verso:
+    left:
+      content: "{document-title}"
+      font_color: 8A97A3
+      font_size: $base_font_size_small

@@ -1,0 +1,4 @@
+theme: "master/themes/ch-theme.yml"
+fonts_dir: "master/fonts"
+input: "documents/usecases/notariat8/notariat8.adoc"
+output: "build/documents/usecases/notariat8/notariat8.pdf"
