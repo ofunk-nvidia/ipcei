@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "confluence": {
+      "url": "https://maas.prd.astra.nvidia.com/maas/confluence/mcp"
+    },
+    "glean": {
+      "url": "https://maas.prd.astra.nvidia.com/maas/glean/mcp"
+    },
+    "jira": {
+      "url": "https://maas.prd.astra.nvidia.com/maas/jira/mcp"
+    },
+    "gitlab": {
+      "url": "https://maas.prd.astra.nvidia.com/maas/gitlab/mcp"
+    },
+    "nvbugs": {
+      "url": "https://maas.prd.astra.nvidia.com/maas/nvbugs/mcp"
+    }
+  }
+}
