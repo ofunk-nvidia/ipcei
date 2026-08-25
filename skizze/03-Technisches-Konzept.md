@@ -2,7 +2,8 @@
 
 > Souveränes lokales KI-Betriebssystem für Notariate / Rechtsanwälte
 > Post-training eines Open-Source-Nemotron-Modells mit juristischen Texten & Vorlagen,
-> betrieben als On-Premise-Inferenz-Plattform (Schweigepflicht / DSGVO / AI Act).
+> betrieben auf einem **NVIDIA DGX Station** AI-Arbeitsplatz (vor Ort) anstelle eines
+> klassischen Windows-PCs. Schweigepflicht / DSGVO / AI Act konform.
 
 **Akronym-Vorschlag:** NAIOS  (Notar AI OS)  — alternativ SoLIA
 
@@ -24,9 +25,39 @@
 Fundament ist ein **Open-Source-Nemotron-Basismodell** (NVIDIAs offene Modellfamilie,
  EU-verfügbar), das per **Post-Training (SFT/DPO) auf juristischen Texten und
  Kanzlei-/Notariatsvorlagen** zu einem sektorspezifischen Rechts-KI-Modell weiterentwickelt
- wird. Inferenz, Fine-Tuning und Betrieb erfolgen **vor Ort**; keine Mandantendaten
- verlassen das Haus. Die Plattform stellt KI-Dienste (Vertragsprüfung, Beurkundungs-Entwurf,
- Register-/Norm-Recherche) als „Apps" auf einem offenen OS bereit.
+ wird. Inferenz, Fine-Tuning und Betrieb erfolgen **vor Ort auf einem NVIDIA DGX Station**
+ — einem deskside AI-Supercomputer, der den klassischen Windows-PC im Notariat als
+ KI-Arbeitsplatz ersetzt. Keine Mandantendaten verlassen das Haus. Die Plattform stellt
+ KI-Dienste (Vertragsprüfung, Beurkundungs-Entwurf, Register-/Norm-Recherche) als „Apps"
+ auf einem offenen OS bereit.
+
+### 2.0 Hardware-Anker: NVIDIA DGX Station
+
+Der DGX Station ersetzt den bisherigen Windows-PC des Notars/Rechtsanwalts durch einen
+**deskside AI-Supercomputer** und macht On-Prem-Inferenz großer Modelle überhaupt erst
+wirtschaftlich und plausibel:
+
+- **GB300 Grace Blackwell Superchip** mit Blackwell-Ultra GPUs, Blackwell Tensor Cores
+- **20 PetaFLOPS** (FP4) AI-Leistung, **FP8/FP6/FP4** Unterstützung
+- **748 GB kohärenter Speicher** → große Modelle + große Dokumentenkontexte passen vor Ort
+  in den Speicher („massive data lakes ingested directly into memory")
+- **NVIDIA ConnectX-8 SuperNIC** (bis 800 Gb/s) für schnelle lokale/Edge-Vernetzung
+- **Multi-Instance GPU (MIG)** → Partitionierung für mehrere Nutzer/Dienste parallel
+  (Notar + Mitarbeiter:in + Hintergrund-Dienste)
+- **Betriebssystem:** Ubuntu mit NVIDIA AI Software (bzw. **DGX Station for Windows**
+  für den Übergang aus bestehenden Windows-Workflows des Notariats)
+- **Enterprise-Management:** Out-of-Band-Telemetrie (BMC, Redfish), Playbooks
+  → geeignet für den unkomplizierten Betrieb im Notariat ohne eigenes IT-Team
+- Optional zusätzliche **RTX PRO Blackwell** GPU für Skalierung
+
+**Warum das der richtige Anker ist:**
+- Große LLMs (Nemotron-Klasse) laufen **lokal** in akzeptabler Latenz — kein Cloud-Roundtrip,
+  kein Datenabfluss-Risiko, niedrigere Gesamtlatenz als Cloud-APIs.
+- 748 GB Speicher erlauben **lange juristische Kontexte** (ganze Akten, Urteile, Verträge)
+  in einem Prompt — zentraler Anwendungsfall im Notariat.
+- MIG → ein Gerät pro Kanzlei/Notariat deckt mehrere Arbeitsplätze ab (wirtschaftlich).
+- Ersetzt den Windows-PC: kein paralleles „zweites Gerät", sondern der **neue
+  AI-Arbeitsplatz** des Notars („AI workstation instead of a simple Windows PC").
 
 Architektur-Skizze (Value-Chain-orientiert):
 
@@ -44,7 +75,7 @@ Architektur-Skizze (Value-Chain-orientiert):
               │
    [ (d) KI-Bereitstellung & -Betrieb: lokales Inferenz, Lifecycle, Monitoring, Updates ]
               │  (NVIDIA-Stack: Triton, TensorRT-LLM, NIM, NeMo Guardrails)
-   [ (g) Cloud-Edge-Continuum: On-Prem-Appliance auf effizienter GPU (L4/L40S/RTX/DGX) ]
+   [ (g) Cloud-Edge-Continuum: On-Prem-Appliance = NVIDIA DGX Station (GB300, 748GB, MIG) ]
               │
    [ (f) KI-Dienste: Vertragsprüfung, Beurkundungs-Entwurf, Recherche, Norm-Monitoring ]
               │

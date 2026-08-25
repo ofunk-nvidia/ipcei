@@ -30,6 +30,9 @@
 - C&H: juristische Texte/Vorlagen (anonymisiert), Use Cases, Governance.
 - Mappt erweitert auf (b) Basismodelle + (c) sektorspez. Modell + (d) Betrieb +
   (e) offene Plattform + (f) KI-Dienste + (g) Cloud-Edge + (h) Governance.
+- **Hardware-Anker:** NVIDIA **DGX Station** (GB300 Grace Blackwell Superchip, 20 PFLOPS
+  FP4, 748 GB Speicher, ConnectX-8, MIG) als **neuer AI-Arbeitsplatz** anstelle eines
+  klassischen Windows-PCs im Notariat.
 - Arbeitstitel/Akronym: **NAIOS** (Notar AI OS) — alt: SoLIA
 - Details: siehe `03-Technisches-Konzept.md`
 
