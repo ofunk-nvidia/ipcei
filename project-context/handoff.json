@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-01",
+  "originalScopes": [
+    "D:\\srv\\github\\ofunk-nvidia\\ipcei"
+  ],
+  "scope": "D:\\srv\\github\\ofunk-nvidia\\ipcei",
+  "files": [
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/documents/178e659af915-README.md",
+      "target": "documents/178e659af915-README.md",
+      "sha256": "ee4464e28c43d70646b4351f23ca83839a8d8accc98f5c0c313d209e211f0a25",
+      "bytes": 7355,
+      "originalSha256": "dbb8ec1600cd50271f188edbc776a5f24975b73db9da75b892669915892d2743",
+      "prePublicationSha256": "dbb8ec1600cd50271f188edbc776a5f24975b73db9da75b892669915892d2743",
+      "publication": {
+        "mode": "public-placeholder",
+        "privateOriginal": "local-only/publication-originals/documents/178e659af915-README.md",
+        "reason": "Contains internal repository references or real account/deployment details; complete source retained locally and excluded from Git"
+      }
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/documents/1f28382ee660-README.md",
+      "target": "documents/1f28382ee660-README.md",
+      "sha256": "10fbb9ac82a7e990ee13d7aac40dda3efb43609fb399bcd75082c781bcc42499",
+      "bytes": 1112,
+      "originalSha256": "a5d01d7fe942ba01b04b35e8ba755c10f186d15a8957a3fcf8a7c5eac590a3a5",
+      "linkRebasing": [
+        {
+          "from": "knowledge.ttl",
+          "to": "621305732e27-knowledge.ttl"
+        },
+        {
+          "from": "output-paths.json",
+          "to": null,
+          "reason": "Historical source is not part of this published repository snapshot"
+        },
+        {
+          "from": "migration-baseline.json",
+          "to": null,
+          "reason": "Historical source is not part of this published repository snapshot"
+        },
+        {
+          "from": "project.json",
+          "to": null,
+          "reason": "Historical source is not part of this published repository snapshot"
+        }
+      ]
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/documents/4bb96c5c25e6-PLAN.md",
+      "target": "documents/4bb96c5c25e6-PLAN.md",
+      "sha256": "17db05a7e70ca7e0eb60ec6839e7a5f3b7d2cf25b2f0e6a31c6c9340da8aed8b",
+      "bytes": 3205,
+      "originalSha256": "903bf46420d37d1ed4e91ce766accd68de024627d57a427a00a0c81f538ca0e2",
+      "prePublicationSha256": "903bf46420d37d1ed4e91ce766accd68de024627d57a427a00a0c81f538ca0e2",
+      "publication": {
+        "mode": "public-placeholder",
+        "privateOriginal": "local-only/publication-originals/documents/4bb96c5c25e6-PLAN.md",
+        "reason": "Internal repository reference retained locally and excluded from Git"
+      }
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/documents/54391a3dbfd7-instructions.ttl",
+      "target": "documents/54391a3dbfd7-instructions.ttl",
+      "sha256": "6a1758f59c10987598168909f009b4527f511e050437ead5607b0e34d33fd084",
+      "bytes": 2207
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/documents/5e4b4f7233f0-AGENTS.md",
+      "target": "documents/5e4b4f7233f0-AGENTS.md",
+      "sha256": "97863c7a95bb55ce02ef2e306cb0c4e821a88074e95d5af230d398f4763b7060",
+      "bytes": 1119
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/documents/60341f98f2d7-00-Gliederung.md",
+      "target": "documents/60341f98f2d7-00-Gliederung.md",
+      "sha256": "0a6562feb800b6eda026c1c04a80cd0d28d154ea8a1719657c53bd0214bc371b",
+      "bytes": 2802
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/documents/621305732e27-knowledge.ttl",
+      "target": "documents/621305732e27-knowledge.ttl",
+      "sha256": "ac55f14bbb9962d7a57d55f08f9c041f08cb41ea62d1214ce7e006cde9173075",
+      "bytes": 17242,
+      "originalSha256": "17280e756533acec91c05c7595a025e4e66f526093303a908dc72bd5de658dad",
+      "linkRebasing": [
+        {
+          "from": "rdf/knowledge.ttl",
+          "to": "621305732e27-knowledge.ttl"
+        },
+        {
+          "from": "rdf/README.md",
+          "to": "1f28382ee660-README.md"
+        }
+      ],
+      "prePublicationSha256": "c2ea5f256faa2b902f283c26e6e453e7699346fc031f4e5a1cf25f7f19f65d11",
+      "publication": {
+        "mode": "public-placeholder",
+        "privateOriginal": "local-only/publication-originals/documents/621305732e27-knowledge.ttl",
+        "reason": "Contains internal repository references or real account/deployment details; complete source retained locally and excluded from Git"
+      }
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/documents/f395d985f305-shapes.ttl",
+      "target": "documents/f395d985f305-shapes.ttl",
+      "sha256": "c3cf6f30196503b1d6d00e20af3d0e61bfb26f9f54d5c979328b2e777838ea4a",
+      "bytes": 4899
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/README.md",
+      "target": "IMPORTED_INDEX.md",
+      "sha256": "cc0beb44bc18e2414272790e18229bae35ad4611728c5d97fbbd14e6611510e7",
+      "bytes": 1161
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/rules/project-rule-1.md",
+      "target": "rules/project-rule-1.md",
+      "sha256": "2da8c29884736aa4cb5c93b6b430d67bfa6377c622dab12f736f39f8d266a00b",
+      "bytes": 8
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/rules/project-rule-2.md",
+      "target": "rules/project-rule-2.md",
+      "sha256": "5063337fc750c2bfe4ac4400e95ee27469ae27ad6da372de95c27bed98e69945",
+      "bytes": 1109
+    },
+    {
+      "source": "projects/github-ofunk-nvidia-ipcei-98711911/rules/project-rule-3.md",
+      "target": "rules/project-rule-3.md",
+      "sha256": "3b8b308e6c5ed3bca90d0ea87d9b1ea2af0cfff50d2bdc16a0faa8a9998e8ea5",
+      "bytes": 416
+    }
+  ],
+  "linkNormalization": "Relative links rebased for the project-owned location. Unpublished historical sources remain text references. originalSha256 retains the verified imported-byte digest.",
+  "publicExportPolicy": "Internal repository/account/deployment source documents remain local-only. Public placeholders preserve their ownership and provenance without exposing source literals."
+}
